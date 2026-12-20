@@ -1,10 +1,9 @@
-﻿using Avalonia.Controls;
-using AvaloniaHotMarkdown.Controls;
+﻿using AvaloniaHotMarkdown.Controls;
 using AvaloniaHotMarkdown.MarkdownParsing.InlineHandlers;
 using AvaloniaHotMarkdown.MarkdownParsing.InlineHandlers.Implementations;
 using Markdig.Syntax.Inlines;
+using System.Diagnostics;
 using AvaloniaInline = Avalonia.Controls.Documents;
-using MarkdigInline = Markdig.Syntax.Inlines;
 
 namespace AvaloniaHotMarkdown.MarkdownParsing;
 
@@ -23,7 +22,7 @@ public static class InlineParser
     {
         List<AvaloniaInline.Inline> inlines = new();
 
-        foreach(var inline in containerInline)
+        foreach (var inline in containerInline)
         {
             if (inline is null)
                 continue;
@@ -40,10 +39,12 @@ public static class InlineParser
         };
     }
 
-    public static AvaloniaInline.Inline[] ParseInline(MarkdigInline.Inline inline, CaretInformation caretInformation) => FindHandler(inline).Parse(inline, caretInformation);
+    public static AvaloniaInline.Inline[] ParseInline(Inline inline, CaretInformation caretInformation) => FindHandler(inline).Parse(inline, caretInformation);
 
-    static InlineHandlerBase FindHandler(MarkdigInline.Inline inline)
+    static InlineHandlerBase FindHandler(Inline inline)
     {
+        Debug.WriteLine(inline.GetType().FullName);
+
         return handlers.Single(x => x.CanHandle(inline));
     }
 }

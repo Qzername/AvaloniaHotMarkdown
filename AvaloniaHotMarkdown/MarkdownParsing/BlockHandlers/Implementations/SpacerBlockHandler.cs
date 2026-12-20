@@ -1,8 +1,6 @@
 ﻿using Avalonia.Controls;
 using AvaloniaHotMarkdown.Controls;
 using AvaloniaHotMarkdown.MarkdownParsing.Extensions;
-using Markdig.Syntax;
-using System.Diagnostics;
 
 namespace AvaloniaHotMarkdown.MarkdownParsing.BlockHandlers.Implementations;
 

@@ -9,6 +9,6 @@ internal class EmptyBlockHandler(TextBlockClickedCallback textBlockClickedCallba
     public override Control[] Parse(EmptyBlock content, CaretInformation caretInformation) => [
         new CaretSelectableTextBlock(TextBlockClickedCallback, content.Span){
             CaretIndex = 0
-        }    
+        }
     ];
 }

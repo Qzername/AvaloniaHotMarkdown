@@ -10,7 +10,7 @@ internal class ParagraphBlockHandler(TextBlockClickedCallback textBlockClickedCa
     {
         if (content.Inline is null)
             return [];
-    
+
         return [InlineParser.ParseContainer(content.Inline, caretInformation, TextBlockClickedCallback)];
     }
 }

@@ -1,13 +1,8 @@
-﻿using System;
-using System.Diagnostics;
-using System.Linq;
-using Avalonia;
+﻿using Avalonia;
 using Avalonia.Controls;
-using Avalonia.Controls.Documents;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
-using Markdig.Syntax;
 
 namespace AvaloniaHotMarkdown.Controls;
 
@@ -56,7 +51,7 @@ public class CaretSelectableTextBlock : SelectableTextBlock
         GotFocus += (_, _) => ResetBlink();
         LostFocus += (_, _) =>
         {
-           // _blink.Stop();
+            // _blink.Stop();
             InvalidateVisual();
         };
 

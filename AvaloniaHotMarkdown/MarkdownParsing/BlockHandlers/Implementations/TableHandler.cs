@@ -52,6 +52,9 @@ public class TableHandler(TextBlockClickedCallback textBlockClickedCallback) : B
                 if (colIndex >= row.Count)
                     continue;
 
+                if (row[colIndex] is not TableCell)
+                    continue;
+
                 var cell = (TableCell)row[colIndex];
                 var cellContent = ParseCellContent(cell, caretInformation);
 
@@ -77,7 +80,7 @@ public class TableHandler(TextBlockClickedCallback textBlockClickedCallback) : B
         if (cell.Count == 0)
             return new TextBlock();
 
-        if (cell[0] is Markdig.Syntax.ParagraphBlock paragraphBlock && 
+        if (cell[0] is Markdig.Syntax.ParagraphBlock paragraphBlock &&
             paragraphBlock.Inline is not null)
             return InlineParser.ParseContainer(paragraphBlock.Inline, caretInformation, _textBlockClickedCallback);
 

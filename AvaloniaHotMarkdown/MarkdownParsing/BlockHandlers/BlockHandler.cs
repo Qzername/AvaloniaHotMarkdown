@@ -4,7 +4,7 @@ using Markdig.Syntax;
 
 namespace AvaloniaHotMarkdown.MarkdownParsing.BlockHandlers;
 
-public abstract class BlockHandler<T> : BlockHandlerBase where T : Block 
+public abstract class BlockHandler<T> : BlockHandlerBase where T : Block
 {
     protected BlockHandler(TextBlockClickedCallback textBlockClickedCallback) : base(textBlockClickedCallback)
     {
@@ -19,6 +19,6 @@ public abstract class BlockHandler<T> : BlockHandlerBase where T : Block
 
         throw new ArgumentException("Content is not of the expected type", nameof(content));
     }
-    
+
     public abstract Control[] Parse(T content, CaretInformation caretInformation);
 }

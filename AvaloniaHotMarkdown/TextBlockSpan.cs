@@ -12,7 +12,7 @@ public struct TextBlockSpan
     public int End { get; set; }
     public readonly int Length => End - Start + 1;
 
-    public static implicit operator TextBlockSpan(SourceSpan sourceSpan) 
+    public static implicit operator TextBlockSpan(SourceSpan sourceSpan)
         => new()
         {
             Start = sourceSpan.Start,

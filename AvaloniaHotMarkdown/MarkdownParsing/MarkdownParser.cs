@@ -6,7 +6,6 @@ using AvaloniaHotMarkdown.MarkdownParsing.Extensions;
 using Markdig;
 using Markdig.Extensions.EmphasisExtras;
 using Markdig.Syntax;
-using System.Diagnostics;
 
 namespace AvaloniaHotMarkdown.MarkdownParsing;
 
@@ -59,7 +58,7 @@ internal class StandardMarkdownParser : MarkdownParser
 
         SkipEmptyBlockIfSpacersAreInDocument(document);
 
-        foreach(var block in document)
+        foreach (var block in document)
         {
             var handler = FindHandler(block);
 
@@ -71,7 +70,7 @@ internal class StandardMarkdownParser : MarkdownParser
             int currentCaretIndex = caretInformation.CaretIndex;
 
             //check if caret is within this bl|ock
-            if((start <= currentCaretIndex && end+1 > currentCaretIndex) || 
+            if ((start <= currentCaretIndex && end + 1 > currentCaretIndex) ||
                 //... or check if it is after last character of last element|
                 (currentCaretIndex == markdown.Length && block == document[^1]))
             {
@@ -98,6 +97,6 @@ internal class StandardMarkdownParser : MarkdownParser
         document.RemoveAt(0);
     }
 
-    BlockHandlerBase FindHandler(Block block) 
+    BlockHandlerBase FindHandler(Block block)
         => handlers.Single(x => x.CanHandle(block));
 }

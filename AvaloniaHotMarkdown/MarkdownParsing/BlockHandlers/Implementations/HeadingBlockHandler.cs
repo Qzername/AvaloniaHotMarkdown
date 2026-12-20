@@ -1,9 +1,9 @@
 ﻿using Avalonia.Controls;
 using Avalonia.Controls.Documents;
-using AvaloniaInline = Avalonia.Controls.Documents.Inline;
+using AvaloniaHotMarkdown.Controls;
 using Markdig.Syntax;
 using Markdig.Syntax.Inlines;
-using AvaloniaHotMarkdown.Controls;
+using AvaloniaInline = Avalonia.Controls.Documents.Inline;
 
 namespace AvaloniaHotMarkdown.MarkdownParsing.BlockHandlers.Implementations;
 

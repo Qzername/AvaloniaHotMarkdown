@@ -1,6 +1,6 @@
-﻿using AvaloniaInline = Avalonia.Controls.Documents;
+﻿using Avalonia.Controls.Documents;
 using Markdig.Syntax.Inlines;
-using Avalonia.Controls.Documents;
+using AvaloniaInline = Avalonia.Controls.Documents;
 
 namespace AvaloniaHotMarkdown.MarkdownParsing.InlineHandlers.Implementations;
 

@@ -1,5 +1,4 @@
-﻿using Avalonia;
-using Avalonia.Controls;
+﻿using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Imaging;
@@ -42,7 +41,7 @@ internal class LinkInlineHandler : InlineHandler<MarkdigInlines.LinkInline>
         };
 
         string? url = inline.Url;
-        
+
         textBlock.PointerPressed += (_, e) =>
         {
             if (string.IsNullOrWhiteSpace(url) || !e.GetCurrentPoint(textBlock).Properties.IsLeftButtonPressed)
@@ -88,7 +87,7 @@ internal class LinkInlineHandler : InlineHandler<MarkdigInlines.LinkInline>
     static string GetPlainText(MarkdigInlines.ContainerInline container)
     {
         var sb = new StringBuilder();
-        
+
         foreach (var child in container)
             switch (child)
             {
@@ -102,7 +101,7 @@ internal class LinkInlineHandler : InlineHandler<MarkdigInlines.LinkInline>
                     sb.Append(GetPlainText(nested));
                     break;
             }
-        
+
         return sb.ToString();
     }
 }

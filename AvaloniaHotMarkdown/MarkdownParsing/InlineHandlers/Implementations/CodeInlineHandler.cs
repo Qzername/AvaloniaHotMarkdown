@@ -10,7 +10,7 @@ namespace AvaloniaHotMarkdown.MarkdownParsing.InlineHandlers.Implementations
         {
             var codeText = inline.Content.ToString();
 
-            if(IsCaretWithinSpan(inline.Span, caretInformation.CaretIndex))
+            if (IsCaretWithinSpan(inline.Span, caretInformation.CaretIndex))
             {
                 string prefixSuffix = new(inline.Delimiter, inline.DelimiterCount);
                 codeText = $"{prefixSuffix}{codeText}{prefixSuffix}";
@@ -22,7 +22,7 @@ namespace AvaloniaHotMarkdown.MarkdownParsing.InlineHandlers.Implementations
                 Background = Brushes.LightGray,
             };
 
-            return [ run ];
+            return [run];
         }
     }
 }

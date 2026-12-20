@@ -2,7 +2,6 @@ using Avalonia.Controls;
 using Avalonia.Controls.Documents;
 using AvaloniaHotMarkdown.Controls;
 using Markdig.Syntax;
-using System.Diagnostics;
 
 namespace AvaloniaHotMarkdown.MarkdownParsing.BlockHandlers.Implementations;
 
@@ -58,7 +57,7 @@ internal class ListBlockHandler(TextBlockClickedCallback textBlockClickedCallbac
                 {
                     // Handle nested lists - add them as separate controls
                     var nestedControls = Parse(nestedList, caretInformation);
-                 
+
                     foreach (var nestedControl in nestedControls)
                         itemPanel.Children.Add(nestedControl);
                 }
