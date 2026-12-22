@@ -19,4 +19,11 @@ public abstract class InlineHandler<T> : InlineHandlerBase where T : MarkdigInli
     public abstract AvaloniaInline.Inline[] Parse(T inline, CaretInformation caretInformation);
 
     protected static bool IsCaretWithinSpan(SourceSpan span, int index) => span.Start <= index && span.End >= index;
+    protected static bool IsSelectionWithinSpan(SourceSpan span, int startSelection, int endSelection)
+    {
+        int actualStart = Math.Min(startSelection, endSelection);
+        int actualEnd = Math.Max(startSelection, endSelection);
+
+        return !(span.Start > actualEnd || span.End < actualStart);
+    }
 }

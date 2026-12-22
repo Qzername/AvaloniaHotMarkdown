@@ -43,8 +43,6 @@ public static class InlineParser
 
     static InlineHandlerBase FindHandler(Inline inline)
     {
-        Debug.WriteLine(inline.GetType().FullName);
-
         return handlers.Single(x => x.CanHandle(inline));
     }
 }
