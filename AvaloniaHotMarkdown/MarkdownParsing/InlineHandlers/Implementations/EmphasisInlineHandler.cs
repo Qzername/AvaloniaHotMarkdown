@@ -17,6 +17,10 @@ internal class EmphasisInlineHandler : InlineHandler<EmphasisInline>
         if (firstChild is null)
             return inlines.ToArray();
 
+        bool hasSelection = caretInformation.SelectionInformation is { } selection &&
+            IsSelectionWithinSpan(inline.Span, selection.StartIndex, selection.EndIndex);
+        bool showDelimiters = IsCaretWithinSpan(inline.Span, caretInformation.CaretIndex) || hasSelection;
+
         var parsedInlines = InlineParser.ParseInline(firstChild, caretInformation);
 
         foreach (var parsedInline in parsedInlines)
@@ -28,21 +32,89 @@ internal class EmphasisInlineHandler : InlineHandler<EmphasisInline>
             inlines.Add(parsedInline);
         }
 
-        if (IsCaretWithinSpan(inline.Span, caretInformation.CaretIndex))
+        if (showDelimiters)
         {
             string prefixSuffix = new(inline.DelimiterChar, inline.DelimiterCount);
 
-            Run prefixSuffixRun = new()
+            if (hasSelection)
             {
-                Text = prefixSuffix
-            };
+                var activeSelection = caretInformation.SelectionInformation!.Value;
+        
+                int selectionStart = Math.Min(activeSelection.StartIndex, activeSelection.EndIndex);
+                int selectionEnd = Math.Max(activeSelection.StartIndex, activeSelection.EndIndex);
 
-            inlines = [prefixSuffixRun, .. inlines, prefixSuffixRun];
+                int prefixStart = inline.Span.Start;
+                int suffixStart = inline.Span.End - inline.DelimiterCount + 1;
+
+                var prefixRuns = CreateDelimiterRuns(prefixSuffix, prefixStart, selectionStart, selectionEnd, inline);
+                var suffixRuns = CreateDelimiterRuns(prefixSuffix, suffixStart, selectionStart, selectionEnd, inline);
+
+                inlines = [.. prefixRuns, .. inlines, .. suffixRuns];
+            }
+            else
+            {
+                Run prefixSuffixRun = new() { Text = prefixSuffix };
+                ApplyEmphasisStyling(prefixSuffixRun, inline);
+                inlines = [prefixSuffixRun, .. inlines, prefixSuffixRun];
+            }
         }
         else
-            caretInformation.CaretIndex -= inline.DelimiterCount * 2;
+            caretInformation.CaretIndex -= inline.DelimiterCount * 2; //two because of left and right side
 
         return inlines.ToArray();
+    }
+
+    List<AvaloniaInlines.Inline> CreateDelimiterRuns(
+        string delimiters,
+        int spanStart,
+        int selectionStart,
+        int selectionEnd,
+        EmphasisInline emphasis)
+    {
+        int localStart = Math.Clamp(selectionStart - spanStart, 0, delimiters.Length);
+        int localEnd = Math.Clamp(selectionEnd - spanStart + 1, localStart, delimiters.Length);
+
+        List<AvaloniaInlines.Inline> runs = [];
+
+        if (localStart > 0)
+        {
+            var r = new Run { Text = delimiters[..localStart] };
+            
+            ApplyEmphasisStyling(r, emphasis);
+            
+            runs.Add(r);
+        }
+
+        if (localEnd > localStart)
+        {
+            var r = new Run 
+            { 
+                Text = delimiters[localStart..localEnd], 
+                Background = SelectionBackgroundBrush 
+            };
+
+            ApplyEmphasisStyling(r, emphasis);
+            
+            runs.Add(r);
+        }
+
+        if (localEnd < delimiters.Length)
+        {
+            var r = new Run { Text = delimiters[localEnd..] };
+            
+            ApplyEmphasisStyling(r, emphasis);
+            
+            runs.Add(r);
+        }
+
+        return runs.Count > 0 ? runs : [CreateStyledRun(delimiters, emphasis)];
+    }
+
+    private Run CreateStyledRun(string text, EmphasisInline emphasis)
+    {
+        var run = new Run { Text = text };
+        ApplyEmphasisStyling(run, emphasis);
+        return run;
     }
 
     private void ApplyEmphasisStyling(Run run, EmphasisInline emphasis)
